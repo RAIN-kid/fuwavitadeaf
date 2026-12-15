@@ -10,12 +10,30 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12">
           {/* 1. Brand & Social Media Icons (5 Cols) */}
           <div className="lg:col-span-5">
-            <Link href="/" className="inline-block mb-4">
+            <Link
+              href="/"
+              aria-label="FUWAVITA Home"
+              className="inline-flex items-stretch gap-3 group mb-5"
+            >
               <img
-                src="/logo.jpg"
-                alt="FUWAVITA"
-                className="h-14 w-auto object-contain rounded-lg"
+                src="/logo.png"
+                alt="FUWAVITA Logo"
+                className="h-[58px] sm:h-[64px] w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
               />
+
+              <div className="flex flex-col justify-between text-left">
+                <span className="font-logo text-[21px] sm:text-[24px] font-black tracking-tight text-fuwa-gold leading-[0.9]">
+                  FUWAVITA
+                </span>
+
+                <span className="block text-[10px] sm:text-[10.5px] font-bold text-white leading-[1.18]">
+                  Furaha ya Wanawake
+                  <br />
+                  Wajasiliamali Viziwi
+                  <br />
+                  Tanzania
+                </span>
+              </div>
             </Link>
 
             <p className="text-sm text-white/80 leading-relaxed max-w-sm mb-6">
