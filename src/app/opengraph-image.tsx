@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+
+export const runtime = "edge";
 
 export const alt =
   "FUWAVITA — Furaha ya Wanawake Wajasiliamali Viziwi Tanzania";
@@ -11,10 +11,9 @@ export const size = {
 export const contentType = "image/png";
 
 export default async function OpenGraphImage() {
-  const logoBuffer = await readFile(
-    join(process.cwd(), "public", "logo.png")
-  );
-  const logoBase64 = `data:image/png;base64,${logoBuffer.toString("base64")}`;
+  const logoData = await fetch(
+    new URL("/logo.png", "https://fuwavitadeaf.vercel.app")
+  ).then((res) => res.arrayBuffer());
 
   return new ImageResponse(
     (
@@ -41,7 +40,7 @@ export default async function OpenGraphImage() {
             height: "420px",
             borderRadius: "9999px",
             backgroundColor: "#F5B700",
-            opacity: 0.22,
+            opacity: 0.24,
             display: "flex",
           }}
         />
@@ -68,8 +67,9 @@ export default async function OpenGraphImage() {
             zIndex: 10,
           }}
         >
+          {/* @ts-ignore */}
           <img
-            src={logoBase64}
+            src={logoData as unknown as string}
             alt="FUWAVITA Logo"
             width={118}
             height={118}
@@ -83,7 +83,7 @@ export default async function OpenGraphImage() {
           >
             <span
               style={{
-                fontSize: "52px",
+                fontSize: "54px",
                 fontWeight: 900,
                 color: "#F5B700",
                 letterSpacing: "-0.02em",
@@ -94,7 +94,7 @@ export default async function OpenGraphImage() {
             </span>
             <span
               style={{
-                fontSize: "22px",
+                fontSize: "23px",
                 fontWeight: 700,
                 color: "#FFFFFF",
                 marginTop: "8px",
@@ -110,7 +110,7 @@ export default async function OpenGraphImage() {
           style={{
             display: "flex",
             flexDirection: "column",
-            maxWidth: "960px",
+            maxWidth: "980px",
             zIndex: 10,
           }}
         >
@@ -156,7 +156,7 @@ export default async function OpenGraphImage() {
               fontSize: "22px",
               fontWeight: 700,
               color: "#FFFFFF",
-              opacity: 0.9,
+              opacity: 0.92,
             }}
           >
             Dar es Salaam, Tanzania
